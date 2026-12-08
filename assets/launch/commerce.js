@@ -3,7 +3,7 @@
   const endpoint = 'https://7nrbmy-7x.myshopify.com/api/2026-10/graphql.json';
   const token = '4a085f885ae44195115658a23ccaa265';
   const query = "query Products {\n  bag: product(id: \"gid://shopify/Product/15564140806468\") {\n    id title variants(first: 20) { nodes { id title availableForSale price { amount currencyCode } image { url altText } } }\n  }\n  beanie: product(id: \"gid://shopify/Product/15743182012740\") {\n    id title variants(first: 20) { nodes { id title availableForSale price { amount currencyCode } image { url altText } } }\n  }\n}\nfragment CartDetails on Cart {\n  id checkoutUrl totalQuantity\n  cost { subtotalAmount { amount currencyCode } totalAmount { amount currencyCode } }\n  discountAllocations { discountedAmount { amount currencyCode } ... on CartAutomaticDiscountAllocation { title } }\n  lines(first: 100) { nodes {\n    id quantity cost { totalAmount { amount currencyCode } }\n    discountAllocations { discountedAmount { amount currencyCode } ... on CartAutomaticDiscountAllocation { title } }\n    merchandise { ... on ProductVariant { id title product { title } image { url altText } } }\n  } }\n}\nquery GetCart($id: ID!) { cart(id: $id) { ...CartDetails } }\nmutation CreateCart($input: CartInput!) {\n  cartCreate(input: $input) { cart { ...CartDetails } userErrors { field message } }\n}\nmutation AddLines($cartId: ID!, $lines: [CartLineInput!]!) {\n  cartLinesAdd(cartId: $cartId, lines: $lines) { cart { ...CartDetails } userErrors { field message } }\n}\nmutation UpdateLines($cartId: ID!, $lines: [CartLineUpdateInput!]!) {\n  cartLinesUpdate(cartId: $cartId, lines: $lines) { cart { ...CartDetails } userErrors { field message } }\n}\nmutation RemoveLines($cartId: ID!, $lineIds: [ID!]!) {\n  cartLinesRemove(cartId: $cartId, lineIds: $lineIds) { cart { ...CartDetails } userErrors { field message } }\n}\n";
-  const initialProducts = {"bag": {"id": "gid://shopify/Product/15564140806468", "title": "MYVICI Organiser Bag", "variants": {"nodes": [{"id": "gid://shopify/ProductVariant/56804961976644", "title": "Default Title", "availableForSale": true, "price": {"amount": "44.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/bag-new-logo.jpg?v=1780172169", "altText": null}}]}}, "beanie": {"id": "gid://shopify/Product/15743182012740", "title": "MYVICI Beanie", "variants": {"nodes": [{"id": "gid://shopify/ProductVariant/57548044403012", "title": "Bloom", "availableForSale": true, "price": {"amount": "16.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-bloom.webp?v=1795444148", "altText": "MYVICI Beanie in Bloom"}}, {"id": "gid://shopify/ProductVariant/57548044435780", "title": "Glacier", "availableForSale": true, "price": {"amount": "16.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-glacier.webp?v=1795444456", "altText": "MYVICI Beanie in Glacier"}}, {"id": "gid://shopify/ProductVariant/57548044468548", "title": "Midnight", "availableForSale": true, "price": {"amount": "16.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-midnight.webp?v=1795444526", "altText": "MYVICI Beanie in Midnight"}}, {"id": "gid://shopify/ProductVariant/57548044501316", "title": "Ridge", "availableForSale": true, "price": {"amount": "16.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-ridge.webp?v=1795444534", "altText": "MYVICI Beanie in Ridge"}}, {"id": "gid://shopify/ProductVariant/57548044534084", "title": "Moss", "availableForSale": true, "price": {"amount": "16.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-moss.webp?v=1795444550", "altText": "MYVICI Beanie in Moss"}}]}}};
+  const initialProducts = {"bag": {"id": "gid://shopify/Product/15564140806468", "title": "MYVICI Organiser Bag", "variants": {"nodes": [{"id": "gid://shopify/ProductVariant/56804961976644", "title": "Default Title", "availableForSale": true, "price": {"amount": "44.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/bag-new-logo.jpg?v=1780172169", "altText": null}}]}}, "beanie": {"id": "gid://shopify/Product/15743182012740", "title": "MYVICI Beanie", "variants": {"nodes": [{"id": "gid://shopify/ProductVariant/57548044403012", "title": "Bloom", "availableForSale": true, "price": {"amount": "14.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-bloom.webp?v=1795444148", "altText": "MYVICI Beanie in Bloom"}}, {"id": "gid://shopify/ProductVariant/57548044435780", "title": "Glacier", "availableForSale": true, "price": {"amount": "14.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-glacier.webp?v=1795444456", "altText": "MYVICI Beanie in Glacier"}}, {"id": "gid://shopify/ProductVariant/57548044468548", "title": "Midnight", "availableForSale": true, "price": {"amount": "14.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-midnight.webp?v=1795444526", "altText": "MYVICI Beanie in Midnight"}}, {"id": "gid://shopify/ProductVariant/57548044501316", "title": "Ridge", "availableForSale": true, "price": {"amount": "14.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-ridge.webp?v=1795444534", "altText": "MYVICI Beanie in Ridge"}}, {"id": "gid://shopify/ProductVariant/57548044534084", "title": "Moss", "availableForSale": true, "price": {"amount": "14.99", "currencyCode": "GBP"}, "image": {"url": "https://cdn.shopify.com/s/files/1/0974/8060/6020/files/myvici-beanie-moss.webp?v=1795444550", "altText": "MYVICI Beanie in Moss"}}]}}};
   const storageKey = 'myvici-cart-v1';
   const dialog = document.getElementById('shopping-bag');
   const panels = [...document.querySelectorAll('[data-product]')];
@@ -17,7 +17,7 @@
   let cartId = null;
   try { cartId = localStorage.getItem(storageKey); } catch { /* Basket still works in this tab. */ }
   // Everyday offers have no scheduled expiry. Hide fixed-price bundles if base prices change.
-  const offersActive = () => Number(products.bag.variants.nodes[0].price.amount) === 44.99 && products.beanie.variants.nodes.every(v => Number(v.price.amount) === 16.99);
+  const offersActive = () => Number(products.bag.variants.nodes[0].price.amount) === 44.99 && products.beanie.variants.nodes.every(v => Number(v.price.amount) === 14.99);
   const status = (panel, text) => { const node=panel.querySelector('.purchase-status'); if(node) node.textContent=text; };
   const variantFor = panel => products[panel.dataset.product]?.variants.nodes.find(v => v.id.endsWith('/'+panel.dataset.variant));
   function showPrice(node, price) {
@@ -37,13 +37,13 @@
   function refreshPromos() {
     refreshPrices();
     const active=offersActive();
-    document.querySelectorAll('[data-promo-summary]').forEach(node => { node.textContent=active ? '2 beanies for £29.99 · Organiser bag £44.99 · Bag + beanie £54.99' : 'Geared for greatness · Built by a runner'; });
+    document.querySelectorAll('[data-promo-summary]').forEach(node => { node.textContent=active ? '2 beanies for £27.99 · Organiser bag £44.99 · Bag + beanie £54.99' : 'Geared for greatness · Built by a runner'; });
     document.querySelectorAll('[data-promo-ribbon]').forEach(ribbon => {
       if(ribbon.dataset.promoState===String(active)) return;
       ribbon.dataset.promoState=String(active);
       ribbon.querySelector('[data-promo-label]').textContent=active ? 'Bundle savings' : 'MYVICI';
       const messages=active
-        ? ['2 beanies for £29.99', 'Mix any two colours', 'Organiser bag £44.99', 'Bag + beanie £54.99']
+        ? ['2 beanies for £27.99', 'Mix any two colours', 'Organiser bag £44.99', 'Bag + beanie £54.99']
         : ['Geared for greatness', 'Built by a runner', 'Kit for everyday adventure'];
       ribbon.querySelectorAll('[data-promo-group]').forEach(group => group.replaceChildren(...messages.map(text=>el('span','',text))));
     });
@@ -84,7 +84,7 @@
   function buildOfferPicker(form, index) {
     const pair=form.dataset.offerPicker==='pair';
     const prefix='offer-'+index;
-    const title=el('h3','offer-heading',pair?'2 beanies for £29.99':'Bag + beanie £54.99');
+    const title=el('h3','offer-heading',pair?'2 beanies for £27.99':'Bag + beanie £54.99');
     title.id=prefix+'-title'; form.setAttribute('aria-labelledby',title.id);
     form.append(el('p','offer-kicker','Bundle savings'),title,
       el('p','offer-intro',pair?'Choose two different colours or two of your favourite.':'One organiser bag + one beanie in your favourite colour.'));
@@ -101,7 +101,7 @@
       row.append(image,name,input); fields.append(row);
     }
     const summary=el('p','offer-selection');summary.dataset.selectionSummary='';summary.id=prefix+'-selection';summary.setAttribute('aria-live','polite');
-    const button=el('button','primary-button offer-submit',pair?'Add 2 beanies · £29.99':'Add bag + beanie · £54.99');button.type='submit';button.disabled=true;button.setAttribute('aria-describedby',summary.id);
+    const button=el('button','primary-button offer-submit',pair?'Add 2 beanies · £27.99':'Add bag + beanie · £54.99');button.type='submit';button.disabled=true;button.setAttribute('aria-describedby',summary.id);
     const message=el('p','offer-status');message.dataset.offerStatus='';message.setAttribute('role','status');
     form.append(fields,summary,button,el('p','offer-terms',pair?'£4 standard delivery. Savings applied automatically at checkout.':'£6.99 standard delivery. Savings applied automatically at checkout.'),message);
     form.addEventListener('input',()=>{message.textContent='';refreshOfferControls();});
