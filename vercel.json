@@ -15,6 +15,31 @@
       "source": "/redesign.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/policies/shipping-policy",
+      "destination": "/delivery-returns.html",
+      "permanent": true
+    },
+    {
+      "source": "/policies/refund-policy",
+      "destination": "/delivery-returns.html#returns",
+      "permanent": true
+    },
+    {
+      "source": "/policies/terms-of-service",
+      "destination": "/terms.html",
+      "permanent": true
+    },
+    {
+      "source": "/policies/privacy-policy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/policies/contact-information",
+      "destination": "/delivery-returns.html#contact",
+      "permanent": true
     }
   ]
 }
