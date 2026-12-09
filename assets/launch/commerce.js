@@ -103,7 +103,7 @@
     const summary=el('p','offer-selection');summary.dataset.selectionSummary='';summary.id=prefix+'-selection';summary.setAttribute('aria-live','polite');
     const button=el('button','primary-button offer-submit',pair?'Add 2 beanies · £27.99':'Add bag + beanie · £54.99');button.type='submit';button.disabled=true;button.setAttribute('aria-describedby',summary.id);
     const message=el('p','offer-status');message.dataset.offerStatus='';message.setAttribute('role','status');
-    form.append(fields,summary,button,el('p','offer-terms','Standard delivery £4.99, free on orders £75 or over. Express delivery £6.99. Savings applied automatically at checkout.'),message);
+    form.append(fields,summary,button,el('p','offer-terms',(pair ? 'Standard delivery £4 for beanie-only orders. ' : 'Standard delivery £6.99 for orders containing a bag. ')+'Express delivery £6.99. Savings applied automatically at checkout.'),message);
     form.addEventListener('input',()=>{message.textContent='';refreshOfferControls();});
     form.addEventListener('submit',async event=>{
       event.preventDefault();
