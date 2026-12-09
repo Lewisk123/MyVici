@@ -198,9 +198,34 @@
     const result=await api('GetCart',{id:cartId});
     saveCart(result.cart);
   }
+  function refreshProductSchema() {
+    // Keep the crawlable HTML snapshot aligned with the same live data as the shop.
+    document.querySelectorAll('script[data-product-schema]').forEach(script => {
+      try {
+        const schema=JSON.parse(script.textContent);
+        const variants=products[script.dataset.productSchema]?.variants.nodes || [];
+        const entries=schema['@type']==='ProductGroup' ? schema.hasVariant : [schema];
+        entries.forEach(entry => {
+          const url=new URL(entry.url,location.href);
+          const id=url.searchParams.get('variant');
+          const variant=id ? variants.find(value=>value.id.endsWith('/'+id)) : variants.length===1 ? variants[0] : null;
+          const price=Number(variant?.price?.amount);
+          if(!variant || typeof variant.availableForSale!=='boolean' || !Number.isFinite(price) || price<=0 || !variant.price.currencyCode) {
+            delete entry.offers;
+            return;
+          }
+          entry.offers={...entry.offers,'@type':'Offer',url:url.href,price,priceCurrency:variant.price.currencyCode,
+            availability:'https://schema.org/'+(variant.availableForSale?'InStock':'OutOfStock'),
+            itemCondition:'https://schema.org/NewCondition',seller:{'@type':'Organization',name:'MYVICI'}};
+        });
+        script.textContent=JSON.stringify(schema).replace(/</g,'\\u003c');
+      } catch { /* Optional search metadata must never interrupt shopping. */ }
+    });
+  }
   async function loadProducts() {
     try {
       products=await api('Products'); available=true;
+      refreshProductSchema();
       refreshPromos();
       panels.forEach(panel=> {
         const variant=variantFor(panel);
